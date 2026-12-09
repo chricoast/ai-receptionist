@@ -47,3 +47,6 @@ supabase/.branches
 
 # eval transcripts
 evals/reports/
+
+# npm run verify output (screenshots, server log)
+/.verify

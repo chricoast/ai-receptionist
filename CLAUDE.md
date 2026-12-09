@@ -1,5 +1,11 @@
 # Project brief: AI Receptionist for small businesses
 
+## Prove it works before you say it's done
+
+- **`npm run verify`** after every change, and paste its summary in your reply. It type-checks, lints, runs the unit and database-rule tests, empties a local Supabase and rebuilds it from the migrations, builds, starts the real app with a stand-in Claude (nothing live, no real AI calls, no emails), walks the main flows (business setup, website chat answer, handoff, take-over, isolation between businesses) and opens every page in a headless browser (screenshots in `.verify/screens/`). Needs Docker for the local Supabase. `npm run verify:quick` = types + build only, for small edits while you work.
+- Changed something a person can see? Look at the screenshot of that page, or run `npm run verify -- --keep` and drive the running app to the exact screen (log in as `owner-a@verify.local` / `verify-password-123`). If your feature isn't covered by verify yet, add a check for it in `scripts/verify.mjs`.
+- **`FEATURES.md`** is the feature map: where each feature's code lives and how to reach it in the app. Read it first to find things; update it in the same change when you add or move a feature.
+
 > Working name: **AI Receptionist** (final product name TBD — keep the name in one config constant so it's easy to change).
 > This file is read by Claude Code at the start of every session. Keep it up to date as decisions change.
 
@@ -135,6 +141,7 @@ Secrets (API keys) live only in environment variables (`.env.local` locally, Ver
 
 ## Commands
 
+- `npm run verify`: the full check before saying something works (see the top of this file); `npm run verify:quick` = types + build. Verify empties your **local** Supabase (never the live project)
 - `npm run dev`: start locally at http://localhost:3000 (needs `.env.local`, see `.env.example`)
 - `npm run typecheck`, `npm run lint`, `npm test`: fast checks
 - `npm run test:db`: applies all migrations to a throwaway local Postgres and runs the RLS isolation tests (`supabase/tests/`)
