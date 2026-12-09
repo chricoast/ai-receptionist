@@ -209,7 +209,8 @@ function localSupabase() {
     // Only what the app uses: database, login, API, live updates.
     const env = process.getuid?.() === 0 && !process.env.SUPABASE_INTERNAL_IMAGE_REGISTRY ? { SUPABASE_INTERNAL_IMAGE_REGISTRY: "docker.io" } : {};
     const r = supabase(["start", "-x", "studio,imgproxy,storage-api,edge-runtime,logflare,vector,supavisor,postgres-meta,mailpit"], env);
-    status = supabaseStatus();
+    // On a cold start the services can still be getting healthy when `start` gives up; give them a minute.
+    for (let i = 0; i < 30 && !(status = supabaseStatus()); i++) spawnSync("sleep", ["2"]);
     if (!status) {
       record("supabase", false, "npx supabase start failed");
       console.log(((r.stdout || "") + (r.stderr || "")).slice(-3000));
